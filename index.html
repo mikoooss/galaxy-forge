@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Galaxy Forge — build your own interactive 3D galaxy</title>
+  <meta name="description" content="Forge a living spiral galaxy of 150,000 stars in your browser. Disturb it with your cursor, send shockwaves, share it with a link. Built with three.js, zero build step." />
+  <meta property="og:title" content="Galaxy Forge" />
+  <meta property="og:description" content="Forge a living 3D galaxy in your browser and share it with a link." />
+  <meta name="theme-color" content="#05040a" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌌</text></svg>" />
+  <link rel="stylesheet" href="style.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/",
+        "lil-gui": "https://cdn.jsdelivr.net/npm/lil-gui@0.20.0/+esm"
+      }
+    }
+  </script>
+</head>
+<body>
+  <canvas id="scene"></canvas>
+
+  <header class="hud hud-top">
+    <h1>Galaxy&nbsp;Forge</h1>
+    <p class="sub"><span id="star-count">150,000</span> stars · forged in your browser</p>
+  </header>
+
+  <nav class="hud hud-bottom">
+    <button id="btn-random" title="Random galaxy (R)">🎲 Random</button>
+    <button id="btn-share" title="Copy a link to this galaxy">🔗 Share</button>
+    <button id="btn-shot" title="Save a PNG (S)">📸 Screenshot</button>
+  </nav>
+
+  <p class="hint">drag to orbit · scroll to zoom · move to disturb · click for a shockwave</p>
+  <div id="toast" role="status"></div>
+
+  <script type="module" src="main.js"></script>
+</body>
+</html>
